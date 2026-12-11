@@ -6,5 +6,8 @@ export const scanRootError = `Path outside allowed root ${scanRoot}. Set SCAN_RO
 
 export function resolveScanDir(dir: string): string | null {
   const resolved = path.resolve(scanRoot, dir);
-  return resolved === scanRoot || resolved.startsWith(scanRoot + path.sep) ? resolved : null;
+  if (resolved === scanRoot) return scanRoot;
+  // Separate guard (not part of an ||) so static analysis sees the confinement check
+  if (!resolved.startsWith(scanRoot + path.sep)) return null;
+  return resolved;
 }

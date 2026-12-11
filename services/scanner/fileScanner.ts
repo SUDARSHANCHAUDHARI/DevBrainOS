@@ -18,14 +18,15 @@ export function scanDir(dir: string, results: string[] = []): string[] {
 
     let stat: fs.Stats;
     try {
-      stat = fs.statSync(full);
+      // lstat: never follow symlinks out of the scan root or into loops
+      stat = fs.lstatSync(full);
     } catch {
       continue;
     }
 
     if (stat.isDirectory()) {
       scanDir(full, results);
-    } else if (SCAN_EXTENSIONS.includes(path.extname(entry))) {
+    } else if (stat.isFile() && SCAN_EXTENSIONS.includes(path.extname(entry))) {
       results.push(full);
     }
   }
