@@ -8,6 +8,14 @@ const app: Express = express();
 const PORT = process.env.PORT ?? 3737;
 const HOST = process.env.HOST ?? "127.0.0.1";
 
+// No auth: reject foreign Host headers so a DNS-rebinding web page cannot read this API
+// shortcut: hosts other than loopback/HOST are refused, add an allowlist if LAN access is needed
+const allowedHosts = new Set(["localhost", "127.0.0.1", "[::1]", HOST].map((h) => `${h}:${PORT}`));
+app.use((req, res, next) => {
+  if (allowedHosts.has(req.headers.host ?? "")) return next();
+  res.status(403).json({ error: "Host not allowed" });
+});
+
 app.use(express.json({ limit: "10mb" }));
 
 app.use("/api/chat", chatRouter);
