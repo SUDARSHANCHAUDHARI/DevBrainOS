@@ -1,6 +1,6 @@
 {
   "name": "devbrainos",
-  "version": "1.0.0",
+  "version": "1.0.4",
   "description": "DevBrainOS — AI that understands your entire codebase. Local-first, multi-agent, persistent memory.",
   "main": "apps/cli/index.ts",
   "bin": {
@@ -34,5 +34,10 @@
     "ts-node": "^10.9.2"
   },
   "license": "MIT",
-  "packageManager": "pnpm@10.28.2"
+  "packageManager": "pnpm@10.28.2",
+  "pnpm": {
+    "overrides": {
+      "nodemon>minimatch": "11.0.19"
+    }
+  }
 }
