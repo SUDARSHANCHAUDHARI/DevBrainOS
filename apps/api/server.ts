@@ -24,7 +24,7 @@ app.use("/api/debug", debugRouter);
 app.use("/api/git", gitRouter);
 
 app.get("/health", (_req, res) => {
-  res.json({ status: "ok", version: "1.0.0" });
+  res.json({ status: "ok", version: "1.0.4" });
 });
 
 app.listen(Number(PORT), HOST, () => {
