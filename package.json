@@ -37,7 +37,7 @@
   "packageManager": "pnpm@10.28.2",
   "pnpm": {
     "overrides": {
-      "nodemon>minimatch": "11.0.19"
+      "nodemon>minimatch": "11.0.25"
     }
   }
 }
